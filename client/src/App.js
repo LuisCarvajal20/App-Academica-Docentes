@@ -7,7 +7,7 @@ function App() {
   //memoria del formulario
   //crear los estados
   const [nombre, setNombre] = useState("");
-  const [correo, setCorreo] = useState("");
+  const [email, setEmail] = useState("");
   const [telefono, setTelefono] = useState("");
   const [titulo, setTitulo] = useState("");
   const [areaAcademica, setAreaAcademica] = useState("");
@@ -36,12 +36,14 @@ function App() {
 
   const limpiarFormulario = () => {
     setNombre('');
-    setCorreo('');
+    setEmail('');
     setTelefono('');
     setTitulo('');
     setAreaAcademica('');
-    setDedicacion('')
+    setDedicacion('');
     setAniosExperiencia(0);
+    setEditIndex(null);
+    
   };
 
 
@@ -51,7 +53,7 @@ function App() {
 
     const payload = {
       nombre,
-      correo,
+      email,
       telefono,
       titulo,
       area_academica: areaAcademica,
@@ -74,7 +76,7 @@ function App() {
           nuevosRegistros[editIndex] = {
             ...docente,
             nombre,
-            correo,
+            email,
             telefono,
             titulo,
             area_academica: areaAcademica,
@@ -116,7 +118,7 @@ function App() {
   };
   
 
-  const eliminarRegistro = async (idx) => {
+  const eliminarRegistros = async (idx) => {
     const docente = registros[idx];
 
     try {
@@ -140,10 +142,10 @@ function App() {
   };
 
 
-  const editarRegistro = (idx) => {
+  const editarRegistros = (idx) => {
     const reg = registros[idx];
     setNombre(reg.nombre);
-    setCorreo(reg.correo);
+    setEmail(reg.email);
     setTelefono(reg.telefono);
     setTitulo(reg.titulo);
     setAreaAcademica(reg.area_academica);
@@ -165,7 +167,7 @@ return (
         </div>
         <div>
           <label>Correo:</label>
-          <input type="email" value={correo} onChange={(e) => setCorreo(e.target.value)} required />
+          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         </div>
         <div>
           <label>Teléfono:</label>
@@ -190,11 +192,11 @@ return (
         </div>
         <div>
           <label>Años de Experiencia:</label>
-          <input type="number" value={aniosExperiencia} onChange={(e) => setAniosExperiencia(parseInt(e.target.value))} required />
+          <input type="number" value={aniosExperiencia} onChange={(e) => setAniosExperiencia(parseInt(e.target.value) || 0)} required />
         </div>
         
         <button type="submit">{editIndex !== null ? 'Actualizar' : 'Registrar'}</button>
-        {editIndex !== null && <button type="button" onClick={limpiarFormulario}>Cancelar Edición</button>}
+        {editIndex !== null && <button type="button" className="cancel-btn" onClick={limpiarFormulario}>Cancelar Edición</button>}
       </form>
 
       <hr />
@@ -203,9 +205,12 @@ return (
         <thead>
           <tr>
             <th>Nombre</th>
-            <th>Correo</th>
+            <th>Email</th>
+            <th>Teléfono</th>
             <th>Título</th>
             <th>Área</th>
+            <th>Dedicación</th>
+            <th>Años de Experiencia</th>
             <th>Acciones</th>
           </tr>
         </thead>
@@ -213,14 +218,15 @@ return (
           {registros.map((reg, index) => (
             <tr key={reg.id || index}>
               <td>{reg.nombre}</td>
-              <td>{reg.correo}</td>
+              <td>{reg.email}</td>
+              <td>{reg.telefono}</td>
               <td>{reg.titulo}</td>
               <td>{reg.area_academica}</td>
               <td>{reg.dedicacion}</td>
               <td>{reg.anios_experiencia}</td>
               <td className="actions-cell">
-                <button onClick={() => editarRegistro(index)}>Editar</button>
-                <button onClick={() => eliminarRegistro(index)}>Eliminar</button>
+                <button className="edit-btn" onClick={() => editarRegistros(index)}>Editar</button>
+                <button className="delete-btn" onClick={() => eliminarRegistros(index)}>Eliminar</button>
               </td>
             </tr>
           ))}

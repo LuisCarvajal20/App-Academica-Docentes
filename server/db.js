@@ -1,8 +1,7 @@
 require('dotenv').config();
 
 const mysql = require('mysql2');
-const cors = require('cors');
-app.use(cors()); // Esto permite que React se comunique con la API
+
 const connection = mysql.createConnection({
   host: process.env.DB_HOST,
   user: process.env.DB_USER,

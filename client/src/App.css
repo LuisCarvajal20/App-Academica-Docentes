@@ -129,7 +129,8 @@ tr:hover {
 }
 
 button.edit-btn, 
-button.delete-btn {
+button.delete-btn,
+button.cancel-btn {
   padding: 6px 12px;
   border-radius: 4px;
   border: none;
@@ -142,7 +143,8 @@ button.edit-btn {
   background-color: var(--success-green);
 }
 
-button.delete-btn {
+button.delete-btn,
+button.cancel-btn {
   background-color: var(--danger-red);
 }
 
